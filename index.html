@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Asciidoctor 2.0.22">
 <meta name="author" content="Tutorial básico de N8N">
-<title>Guión de Práctica 1: Introducción a n8n - Instalación, Conceptos Fundamentales y Primer Flujo de Trabajo</title>
+<title>Guión de Práctica 1: Introducción a n8n.</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
 <style>
 /*! Asciidoctor default stylesheet | MIT License | https://asciidoctor.org */
@@ -434,10 +434,11 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 #footer-text{color:rgba(0,0,0,.6);font-size:.9em}}
 @media amzn-kf8{#header,#content,#footnotes,#footer{padding:0}}
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/styles/github.min.css">
 </head>
 <body class="book toc2 toc-right">
 <div id="header">
-<h1>Guión de Práctica 1: Introducción a n8n - Instalación, Conceptos Fundamentales y Primer Flujo de Trabajo</h1>
+<h1>Guión de Práctica 1: Introducción a n8n.</h1>
 <div class="details">
 <span id="author" class="author">Tutorial básico de N8N</span><br>
 <span id="revdate">Manel Mena &lt;manel.mena@ual.es&gt;</span>
@@ -583,7 +584,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-json" data-lang="json">[
+<pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">[
   {
     "json": {
       "campo1": "valor1",
@@ -661,7 +662,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <p><strong>Actualizar el índice de paquetes e instalar paquetes existentes:</strong></p>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">sudo apt update &amp;&amp; sudo apt upgrade -y</code></pre>
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ sudo apt update &amp;&amp; sudo apt upgrade -y</code></pre>
 </div>
 </div>
 </li>
@@ -669,7 +670,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <p><strong>Instalar Docker:</strong></p>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">sudo apt install docker.io -y</code></pre>
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ sudo apt install docker.io -y</code></pre>
 </div>
 </div>
 </li>
@@ -677,7 +678,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <p><strong>Habilitar e iniciar el servicio de Docker:</strong></p>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">sudo systemctl enable --now docker</code></pre>
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ sudo systemctl enable --now docker</code></pre>
 </div>
 </div>
 </li>
@@ -685,7 +686,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <p><strong>Verificar la instalación:</strong> Se puede confirmar que Docker está instalado y funcionando correctamente ejecutando:</p>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">docker --version</code></pre>
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ docker --version</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -702,7 +703,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">docker run -it --rm --name n8n -p 5678:5678 -v ~/.n8n:/home/node/.n8n n8nio/n8n</code></pre>
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ docker run -it --rm --name n8n -p 5678:5678 -v ~/.n8n:/home/node/.n8n n8nio/n8n</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -1077,8 +1078,15 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2025-09-30 11:12:37 +0200
+Last updated 2025-09-30 11:43:37 +0200
 </div>
 </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>
+<script>
+if (!hljs.initHighlighting.called) {
+  hljs.initHighlighting.called = true
+  ;[].slice.call(document.querySelectorAll('pre.highlight > code[data-lang]')).forEach(function (el) { hljs.highlightBlock(el) })
+}
+</script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 :toc-title: Tabla de contenidos
 :doctype: book
 :imagesdir: ./images
-:source-highlighter: rouge
+:source-highlighter: highlight.js
 
 ////
 Nombre - Titulo
@@ -121,27 +121,27 @@ Para sistemas basados en Debian/Ubuntu, que es un entorno común para servidores
 
 . *Actualizar el índice de paquetes e instalar paquetes existentes:*
 +
-[source,bash]
+[source,console]
 ----
-sudo apt update && sudo apt upgrade -y
+$ sudo apt update && sudo apt upgrade -y
 ----
 . *Instalar Docker:*
 +
-[source,bash]
+[source,console]
 ----
-sudo apt install docker.io -y
+$ sudo apt install docker.io -y
 ----
 . *Habilitar e iniciar el servicio de Docker:*
 +
-[source,bash]
+[source,console]
 ----
-sudo systemctl enable --now docker
+$ sudo systemctl enable --now docker
 ----
 . *Verificar la instalación:* Se puede confirmar que Docker está instalado y funcionando correctamente ejecutando:
 +
-[source,bash]
+[source,console]
 ----
-docker --version
+$ docker --version
 ----
 +
 Este comando debería devolver la versión de Docker instalada.
@@ -150,9 +150,9 @@ Este comando debería devolver la versión de Docker instalada.
 
 Con Docker ya instalado, se puede iniciar una instancia de n8n con un único comando. El siguiente comando ha sido diseñado para ser ideal para un entorno de desarrollo y aprendizaje :
 
-[source,bash]
+[source,console]
 ----
-docker run -it --rm --name n8n -p 5678:5678 -v ~/.n8n:/home/node/.n8n n8nio/n8n
+$ docker run -it --rm --name n8n -p 5678:5678 -v ~/.n8n:/home/node/.n8n n8nio/n8n
 ----
 
 Es crucial que los estudiantes de máster no solo copien y peguen este comando, sino que comprendan el propósito de cada uno de sus componentes. La siguiente tabla desglosa el comando para facilitar su análisis:
