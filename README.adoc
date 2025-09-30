@@ -152,7 +152,7 @@ Con Docker ya instalado, se puede iniciar una instancia de n8n con un único com
 
 [source,console]
 ----
-$ docker run -it --rm --name n8n -p 5678:5678 -v ~/.n8n:/home/node/.n8n n8nio/n8n
+$ docker run -it --rm --name n8n -p 5678:5678 -v \.n8n:/home/node/.n8n n8nio/n8n
 ----
 
 Es crucial que los estudiantes de máster no solo copien y peguen este comando, sino que comprendan el propósito de cada uno de sus componentes. La siguiente tabla desglosa el comando para facilitar su análisis:
@@ -187,9 +187,9 @@ Es crucial que los estudiantes de máster no solo copien y peguen este comando, 
 | Publica el puerto 5678 del contenedor en el puerto 5678 de la máquina anfitriona (host). El formato es `[puerto_host]:[puerto_contenedor]`.
 | Concepto clave de redes en contenedores, permitiendo el acceso al servicio desde fuera del contenedor.
 
-| `-v ~/.n8n:/home/node/.n8n`
+| `-v \.n8n:/home/node/.n8n`
 | Montaje de Volumen (Bind Mount).
-| Mapea el directorio `~/.n8n` del host al directorio `/home/node/.n8n` dentro del contenedor, donde n8n almacena sus datos (workflows, credenciales, etc.).
+| Mapea el directorio `\.n8n` del host al directorio `/home/node/.n8n` dentro del contenedor, donde n8n almacena sus datos (workflows, credenciales, etc.).
 | Crítico para la persistencia de datos, que se explica en la siguiente sección.
 
 | `n8nio/n8n`
@@ -217,6 +217,10 @@ Una vez ejecutado el comando `docker run`, el terminal mostrará los logs de ini
 . La primera vez que se acceda, n8n presentará un asistente de configuración para crear la cuenta de propietario (owner account). Siga los pasos para establecer un nombre de usuario y una contraseña.
 . Una vez completado, será redirigido al panel principal de n8n, listo para comenzar a construir flujos de trabajo.
 
+[.thumb]
+.Ventana Inicial de n8n
+image::1.png[Ventana Inicial de n8n]
+
 == Sección 4: Desarrollo del Primer Flujo de Trabajo: De "Hola Mundo" al Consumo de una API
 
 Esta sección guiará al estudiante a través de la creación de un flujo de trabajo completo, comenzando con los elementos más básicos y terminando con una integración funcional con una API externa.
@@ -232,12 +236,24 @@ Este primer ejercicio tiene como objetivo familiarizar al estudiante con la inte
 ** En el panel de nodos que aparece, busque y seleccione el nodo `Manual Trigger` (también puede aparecer como `Start`).
 ** Este nodo es el punto de partida ideal para el desarrollo y la depuración, ya que permite ejecutar el flujo de trabajo manualmente en cualquier momento, otorgando control total sobre cuándo se inicia.
 
+[.thumb]
+.Añadir `Manual Trigger`
+image::2.png[Añadir `Manual Trigger`]
+
 * *Paso 2: Configurar el `Edit Fields (Set)`:*
 ** Haga clic en el `+` que aparece a la derecha del nodo `Manual Trigger` para añadir el siguiente nodo.
 ** Busque y seleccione el nodo `Edit Fields (Set)`. Este es un nodo de propósito general extremadamente útil para crear, modificar o eliminar campos en los datos que fluyen a través del workflow.
 ** En el panel de configuración del nodo `Edit Fields (Set)`, haga clic en `Add Value`.
 ** En el campo `Name`, escriba `mensaje`.
 ** En el campo `Value`, escriba el texto `Hola, mundo desde n8n`. Asegúrese de que el tipo de dato seleccionado sea `String`.
+
+[.thumb]
+.Añadir `Edit Fields (Set)`
+image::3.png[Añadir `Edit Fields (Set)`]
+
+[.thumb]
+.Editar `Edit Fields (Set)`
+image::4.png[Editar `Edit Fields (Set)`]
 
 * *Paso 3: Ejecución y Análisis:*
 ** Con el nodo `Edit Fields (Set)` seleccionado, haga clic en el botón `Test step` (icono de play) en la esquina superior derecha del panel de configuración.
@@ -260,9 +276,17 @@ Este ejercicio introduce el nodo `HTTP Request` para consumir datos de un servic
 *** *URL:* `https://v2.jokeapi.dev/joke/Programming?type=single`
 *** En la pestaña *Options*, asegúrese de que `Response Format` esté configurado como `JSON`.
 
+[.thumb]
+.Configurar `Http Request`
+image::5.png[Configurar `Http Request`]
+
 * *Paso 2: Ejecución y Disección de la Respuesta:*
 ** Ejecute el nodo `HTTP Request` haciendo clic en `Test step`.
 ** Analice la respuesta en el panel de resultados. En la vista `JSON`, observará un objeto con varios campos, como `error`, `category`, `type`, `joke`, `flags`, e `id`. Este paso es crucial para entender la estructura de los datos que se recibirán antes de intentar procesarlos.
+
+[.thumb]
+.Ejecutar `Http Request`
+image::6.png[Ejecutar `Http Request`]
 
 === 4.3. Ejercicio Guiado 3: Transformación y Limpieza de Datos
 
@@ -276,7 +300,7 @@ El objetivo final es consumir la respuesta "cruda" de la API y transformarla en 
 
 * *Paso 3: Mapeo de Campos:*
 ** Configure el nuevo nodo `Edit Fields (Set)` de la siguiente manera:
-*** Active la opción *Keep Only Set Fields*. Esto es muy importante, ya que le indica al nodo que descarte todos los campos de entrada y solo conserve los que se definan a continuación. Es la forma más sencilla de limpiar los datos.
+// *** Active la opción *Keep Only Set Fields*. Esto es muy importante, ya que le indica al nodo que descarte todos los campos de entrada y solo conserve los que se definan a continuación. Es la forma más sencilla de limpiar los datos.
 *** Haga clic en *Add Value* para crear el primer campo de salida:
 **** *Name:* `broma`
 **** *Value:* Haga clic en el icono de engranaje y seleccione `Add Expression`. Escriba `{{ $json.joke }}`.
@@ -286,6 +310,14 @@ El objetivo final es consumir la respuesta "cruda" de la API y transformarla en 
 *** Añada un tercer campo:
 **** *Name:* `identificador`
 **** *Value (Expression):* `{{ $json.id }}`
+
+[.thumb]
+.Mapear Campos en `Edit Fields (Set)`
+image::7.png[Mapear Campos en `Edit Fields (Set)`]
+
+[.thumb]
+.Campos Mapeados
+image::8.png[Campos Mapeados]
 
 * *Paso 4: Ejecución Final y Verificación:*
 ** Ejecute el flujo de trabajo completo desde el `Manual Trigger` haciendo clic en `Execute Workflow` en la parte inferior del canvas.

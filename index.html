@@ -703,7 +703,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ docker run -it --rm --name n8n -p 5678:5678 -v ~/.n8n:/home/node/.n8n n8nio/n8n</code></pre>
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ docker run -it --rm --name n8n -p 5678:5678 -v \.n8n:/home/node/.n8n n8nio/n8n</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -756,9 +756,9 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <td class="tableblock halign-left valign-top"><p class="tableblock">Concepto clave de redes en contenedores, permitiendo el acceso al servicio desde fuera del contenedor.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-v ~/.n8n:/home/node/.n8n</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-v \.n8n:/home/node/.n8n</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Montaje de Volumen (Bind Mount).</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Mapea el directorio <code>~/.n8n</code> del host al directorio <code>/home/node/.n8n</code> dentro del contenedor, donde n8n almacena sus datos (workflows, credenciales, etc.).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mapea el directorio <code>\.n8n</code> del host al directorio <code>/home/node/.n8n</code> dentro del contenedor, donde n8n almacena sus datos (workflows, credenciales, etc.).</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Crítico para la persistencia de datos, que se explica en la siguiente sección.</p></td>
 </tr>
 <tr>
@@ -810,6 +810,12 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </li>
 </ol>
 </div>
+<div class="imageblock thumb">
+<div class="content">
+<img src="./images/1.png" alt="Ventana Inicial de n8n">
+</div>
+<div class="title">Figure 1. Ventana Inicial de n8n</div>
+</div>
 </div>
 </div>
 </div>
@@ -845,6 +851,16 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </ul>
 </div>
 </li>
+</ul>
+</div>
+<div class="imageblock thumb">
+<div class="content">
+<img src="./images/2.png" alt="Añadir `Manual Trigger`">
+</div>
+<div class="title">Figure 2. Añadir <code>Manual Trigger</code></div>
+</div>
+<div class="ulist">
+<ul>
 <li>
 <p><strong>Paso 2: Configurar el <code>Edit Fields (Set)</code>:</strong></p>
 <div class="ulist">
@@ -867,6 +883,22 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </ul>
 </div>
 </li>
+</ul>
+</div>
+<div class="imageblock thumb">
+<div class="content">
+<img src="./images/3.png" alt="Añadir `Edit Fields (Set)`">
+</div>
+<div class="title">Figure 3. Añadir <code>Edit Fields (Set)</code></div>
+</div>
+<div class="imageblock thumb">
+<div class="content">
+<img src="./images/4.png" alt="Editar `Edit Fields (Set)`">
+</div>
+<div class="title">Figure 4. Editar <code>Edit Fields (Set)</code></div>
+</div>
+<div class="ulist">
+<ul>
 <li>
 <p><strong>Paso 3: Ejecución y Análisis:</strong></p>
 <div class="ulist">
@@ -931,6 +963,16 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </ul>
 </div>
 </li>
+</ul>
+</div>
+<div class="imageblock thumb">
+<div class="content">
+<img src="./images/5.png" alt="Configurar `Http Request`">
+</div>
+<div class="title">Figure 5. Configurar <code>Http Request</code></div>
+</div>
+<div class="ulist">
+<ul>
 <li>
 <p><strong>Paso 2: Ejecución y Disección de la Respuesta:</strong></p>
 <div class="ulist">
@@ -945,6 +987,12 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </li>
 </ul>
+</div>
+<div class="imageblock thumb">
+<div class="content">
+<img src="./images/6.png" alt="Ejecutar `Http Request`">
+</div>
+<div class="title">Figure 6. Ejecutar <code>Http Request</code></div>
 </div>
 </div>
 <div class="sect2">
@@ -982,9 +1030,6 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <p>Configure el nuevo nodo <code>Edit Fields (Set)</code> de la siguiente manera:</p>
 <div class="ulist">
 <ul>
-<li>
-<p>Active la opción <strong>Keep Only Set Fields</strong>. Esto es muy importante, ya que le indica al nodo que descarte todos los campos de entrada y solo conserve los que se definan a continuación. Es la forma más sencilla de limpiar los datos.</p>
-</li>
 <li>
 <p>Haga clic en <strong>Add Value</strong> para crear el primer campo de salida:</p>
 <div class="ulist">
@@ -1030,6 +1075,22 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </ul>
 </div>
 </li>
+</ul>
+</div>
+<div class="imageblock thumb">
+<div class="content">
+<img src="./images/7.png" alt="Mapear Campos en `Edit Fields (Set)`">
+</div>
+<div class="title">Figure 7. Mapear Campos en <code>Edit Fields (Set)</code></div>
+</div>
+<div class="imageblock thumb">
+<div class="content">
+<img src="./images/8.png" alt="Campos Mapeados">
+</div>
+<div class="title">Figure 8. Campos Mapeados</div>
+</div>
+<div class="ulist">
+<ul>
 <li>
 <p><strong>Paso 4: Ejecución Final y Verificación:</strong></p>
 <div class="ulist">
@@ -1078,7 +1139,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2025-09-30 11:43:37 +0200
+Last updated 2025-09-30 13:28:49 +0200
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>
