@@ -1,0 +1,303 @@
+:encoding: utf-8
+:lang: es
+:toc: right
+:toc-title: Tabla de contenidos
+:doctype: book
+:imagesdir: ./images
+:source-highlighter: rouge
+
+////
+Nombre - Titulo
+////
+# Guión de Práctica 1: Introducción a n8n.
+Tutorial básico de N8N
+Manel Mena <manel.mena@ual.es>
+
+
+// Modo no numerado de apartados
+:numbered!: 
+
+
+[abstract]
+== Resumen
+
+Resumen del tutorial de n8n
+
+.Objetivos
+
+* Fundamentos Teóricos de la Automatización Basada en Nodos.
+* Preparación del Entorno de Trabajo: Despliegue de n8n con Docker.
+* Desarrollo del Primer Flujo de Trabajo.
+* Conclusiones y Avance de la Próxima Práctica.
+
+// Modo numerado
+:numbered:
+
+
+== Sección 1: Objetivos de la Práctica
+
+Esta práctica inaugural sirve como introducción a la automatización de flujos de trabajo en el contexto de la asignatura "Integración de tecnologías y servicios informáticos". Se presenta n8n como una herramienta paradigmática para la orquestación de servicios heterogéneos, un desafío central en la ingeniería de software moderna. A través de un enfoque práctico, se establecerán las bases para comprender y aplicar los principios de la integración de sistemas mediante una plataforma de bajo código (low-code) extensible y autoalojable.
+
+Al finalizar esta sesión, el estudiante habrá desarrollado las siguientes competencias:
+
+* *Despliegue y Gestión de Servicios:* Desplegar una instancia de n8n autoalojada (self-hosted) utilizando Docker, comprendiendo los principios de containerización, mapeo de puertos y persistencia de datos a través de volúmenes.
+* *Comprensión Conceptual:* Dominar la terminología fundamental del ecosistema n8n: Flujo de Trabajo (Workflow), Nodo (Node), Disparador (Trigger), Conexión (Connection) y Credencial (Credential).
+* *Modelo de Datos:* Internalizar el modelo de datos canónico de n8n, basado en un array de objetos JSON, y comprender cómo la información fluye y se transforma entre los nodos del flujo de trabajo.
+* *Desarrollo de Flujos de Trabajo:* Construir, ejecutar y depurar un flujo de trabajo básico que integre nodos de control manual, manipulación de datos y comunicación con una API REST externa.
+* *Manipulación de Datos:* Aplicar expresiones de n8n para extraer y transformar datos dinámicamente a partir de la respuesta de una API, demostrando una comprensión práctica del mapeo de datos.
+
+== Sección 2: Fundamentos Teóricos de la Automatización Basada en Nodos
+
+=== 2.1. ¿Qué es n8n?
+
+n8n (pronunciado "n-eight-n") es una plataforma de automatización de flujos de trabajo que permite conectar diferentes aplicaciones y servicios para ejecutar tareas de forma coordinada. Más allá de ser una simple herramienta, representa una filosofía de integración que prioriza el control del desarrollador y la soberanía de los datos. Su licencia "fair-code" permite el autoalojamiento (self-hosting) y la extensibilidad, aspectos cruciales para el control de la privacidad y la personalización en entornos corporativos y de investigación.
+
+A diferencia de otras plataformas de "Integración como Servicio" (iPaaS) que operan exclusivamente en la nube, n8n ofrece la flexibilidad de ser desplegado en infraestructura propia, ya sea en un servidor local o en un proveedor de nube privado. Este control sobre el entorno de ejecución es fundamental en escenarios con requisitos estrictos de seguridad y privacidad de datos.
+
+La plataforma está diseñada con un enfoque "developer-first". Si bien su interfaz visual basada en nodos permite construir automatizaciones complejas sin necesidad de programación extensiva, no limita al usuario a las funcionalidades predefinidas. n8n permite escribir código JavaScript o Python directamente en los flujos de trabajo, importar librerías externas (npm) y, para los casos más avanzados, desarrollar nodos personalizados que extiendan la funcionalidad de la plataforma a cualquier API o servicio. Esta capacidad de "código cuando lo necesites" posiciona a n8n no como un sustituto de la programación, sino como una herramienta de alto nivel que potencia la productividad del desarrollador, permitiéndole abstraer la lógica de orquestación y centrarse en la lógica de negocio específica. El lienzo visual es, en esencia, una capa de abstracción sobre una base de código robusta y extensible.
+
+=== 2.2. Arquitectura y Conceptos Clave
+
+Para operar eficazmente con n8n, es imprescindible dominar su terminología y arquitectura conceptual.
+
+* *Flujo de Trabajo (Workflow):* Es la unidad lógica de automatización en n8n. Se puede modelar como un grafo acíclico dirigido, donde los nodos son los vértices y las conexiones son las aristas que definen la dirección del flujo de datos y el orden de ejecución. Cada flujo de trabajo se guarda internamente como una estructura JSON, lo que facilita su exportación, importación y control de versiones.
+
+* *Nodo (Node):* Es el bloque de construcción fundamental de un flujo de trabajo. Cada nodo encapsula una función específica y realiza una acción concreta. Estas acciones se clasifican en tres categorías principales: iniciar el flujo, obtener o enviar datos a servicios externos, y procesar o manipular datos internamente. Los nodos se dividen en dos tipos de operaciones: *Disparadores (Triggers)* y *Acciones (Actions)*.
+
+* *Disparador (Trigger):* Es un tipo especial de nodo que siempre se encuentra al inicio de un flujo de trabajo y define la condición bajo la cual se iniciará su ejecución. Los disparadores pueden ser de varios tipos: manuales (para desarrollo y ejecución bajo demanda), programados (basados en cron para ejecuciones periódicas) o basados en eventos externos (como la recepción de una llamada a un webhook o un evento en una aplicación de terceros como Gmail).
+
+* *Conexiones (Connections):* Son los enlaces visuales entre nodos que dictan el orden de ejecución y el camino que siguen los datos. Una conexión transfiere el conjunto de datos de salida (output) de un nodo al conjunto de datos de entrada (input) del siguiente, formando así la "tubería" (pipeline) de procesamiento.
+
+* *Credenciales (Credentials):* n8n proporciona un sistema de gestión de credenciales centralizado y seguro para manejar la autenticación con servicios de terceros. Este sistema abstrae el almacenamiento y uso de claves de API, tokens OAuth y otras formas de autenticación, evitando que se almacenen directamente en la configuración de los nodos. Esto no solo mejora la seguridad, sino que también facilita la reutilización de credenciales en múltiples flujos de trabajo.
+
+=== 2.3. La Estructura de Datos en n8n: El Paradigma del Array de Objetos
+
+Uno de los conceptos más críticos y fundamentales en n8n es su estructura de datos interna. Independientemente de la fuente o el formato original de los datos (XML, CSV, respuesta de API), n8n los normaliza a una estructura canónica para su procesamiento interno: un *array de objetos*. La comprensión profunda de esta estructura es un prerrequisito para cualquier manipulación de datos y es una de las principales fuentes de confusión para los nuevos usuarios.
+
+Cada elemento de este array principal es denominado un *"Ítem"* en la terminología de n8n. Por defecto, la mayoría de los nodos ejecutan su operación una vez por cada ítem que reciben en su entrada.
+
+La estructura detallada de un ítem es un objeto que contiene, principalmente, una clave `json`. El valor asociado a esta clave es el objeto con los datos reales que se están procesando. Por lo tanto, la estructura completa que fluye entre nodos tiene la siguiente forma:
+
+[source,json]
+----
+[
+  {
+    "json": {
+      "campo1": "valor1",
+      "campo2": 123
+    }
+  },
+  {
+    "json": {
+      "campo1": "valorA",
+      "campo2": 456
+    }
+  }
+]
+----
+
+En este ejemplo, el flujo de datos contiene dos ítems. Si el siguiente nodo fuera una acción para enviar un email, se ejecutaría dos veces: una con los datos del primer objeto `json` y otra con los del segundo. Es importante destacar que n8n espera esta envoltura `json` dentro de cada ítem. En versiones recientes (0.166.0 y superiores), si un nodo devuelve un objeto sin esta clave, n8n la añade automáticamente para mantener la consistencia.
+
+El dominio de esta estructura es esencial porque la mayoría de las tareas de transformación de datos implican manipular este array: añadir o eliminar ítems, modificar los objetos `json` dentro de cada ítem, o reestructurar datos de una API para que se ajusten a este formato. Nodos como `Split Out` (que convierte un array anidado dentro de un único ítem en múltiples ítems) o `Aggregate` (que agrupa múltiples ítems en uno solo) existen precisamente para facilitar la manipulación de esta estructura canónica.
+
+== Sección 3: Preparación del Entorno de Trabajo: Despliegue de n8n con Docker
+
+Para esta y las futuras prácticas, se utilizará Docker para desplegar una instancia local y controlada de n8n. Este enfoque garantiza un entorno de ejecución consistente y aislado, independiente del sistema operativo anfitrión.
+
+=== 3.1. Requisitos Previos
+
+Antes de comenzar, es necesario asegurar que el sistema cumple con los siguientes requisitos:
+
+* *Hardware:*
+** *CPU:* Procesador de doble núcleo o superior.
+** *RAM:* Mínimo 2 GB, aunque se recomiendan 4 GB para un funcionamiento fluido, especialmente al trabajar con flujos de trabajo complejos.
+** *Espacio en Disco:* Mínimo 10 GB de espacio libre.
+* *Software:*
+** *Docker:* Es necesario tener instalado Docker Engine (en sistemas Linux/servidor) o Docker Desktop (en Windows/macOS).
+
+=== 3.2. Proceso de Instalación de Docker
+
+Para sistemas basados en Debian/Ubuntu, que es un entorno común para servidores de prácticas, se pueden seguir los siguientes pasos para instalar Docker Engine:
+
+. *Actualizar el índice de paquetes e instalar paquetes existentes:*
++
+[source,bash]
+----
+sudo apt update && sudo apt upgrade -y
+----
+. *Instalar Docker:*
++
+[source,bash]
+----
+sudo apt install docker.io -y
+----
+. *Habilitar e iniciar el servicio de Docker:*
++
+[source,bash]
+----
+sudo systemctl enable --now docker
+----
+. *Verificar la instalación:* Se puede confirmar que Docker está instalado y funcionando correctamente ejecutando:
++
+[source,bash]
+----
+docker --version
+----
++
+Este comando debería devolver la versión de Docker instalada.
+
+=== 3.3. Ejecución del Contenedor de n8n
+
+Con Docker ya instalado, se puede iniciar una instancia de n8n con un único comando. El siguiente comando ha sido diseñado para ser ideal para un entorno de desarrollo y aprendizaje :
+
+[source,bash]
+----
+docker run -it --rm --name n8n -p 5678:5678 -v ~/.n8n:/home/node/.n8n n8nio/n8n
+----
+
+Es crucial que los estudiantes de máster no solo copien y peguen este comando, sino que comprendan el propósito de cada uno de sus componentes. La siguiente tabla desglosa el comando para facilitar su análisis:
+
+[cols="1,1,2,2",options="header"]
+
+|===
+| Flag/Argumento | Propósito | Explicación Detallada | Implicación Pedagógica
+
+| `docker run`
+| Ejecutar un comando en un nuevo contenedor.
+| El comando fundamental para instanciar una imagen.
+| -
+
+| `-it`
+| Modo Interactivo y TTY.
+| Combina `-i` (interactivo, mantiene STDIN abierto) y `-t` (asigna un pseudo-TTY). Permite ver los logs del servidor en tiempo real y detenerlo con `Ctrl+C`.
+| Fundamental para la depuración inicial y la comprensión del ciclo de vida de un servicio.
+
+| `--rm`
+| Eliminar Contenedor al Salir.
+| Limpia automáticamente el contenedor cuando se detiene.
+| Ideal para entornos de desarrollo y prácticas, evitando la acumulación de contenedores detenidos.
+
+| `--name n8n`
+| Asignar un Nombre.
+| Proporciona un nombre legible (`n8n`) al contenedor, facilitando su gestión (ej. `docker stop n8n`).
+| Introduce buenas prácticas en la gestión de contenedores.
+
+| `-p 5678:5678`
+| Mapeo de Puertos.
+| Publica el puerto 5678 del contenedor en el puerto 5678 de la máquina anfitriona (host). El formato es `[puerto_host]:[puerto_contenedor]`.
+| Concepto clave de redes en contenedores, permitiendo el acceso al servicio desde fuera del contenedor.
+
+| `-v ~/.n8n:/home/node/.n8n`
+| Montaje de Volumen (Bind Mount).
+| Mapea el directorio `~/.n8n` del host al directorio `/home/node/.n8n` dentro del contenedor, donde n8n almacena sus datos (workflows, credenciales, etc.).
+| Crítico para la persistencia de datos, que se explica en la siguiente sección.
+
+| `n8nio/n8n`
+| Imagen a Utilizar.
+| El nombre oficial de la imagen de n8n en Docker Hub, el registro público de imágenes de Docker.
+| Introduce el concepto de registros de imágenes como fuente de software containerizado.
+|===
+
+=== 3.4. Persistencia de Datos: La Importancia del Flag `-v`
+
+Por diseño, el sistema de archivos de un contenedor de Docker es efímero. Esto significa que cualquier dato creado dentro del contenedor se perderá permanentemente cuando este se detenga y se elimine (como ocurre al usar el flag `--rm`). Para un servicio como n8n, donde los flujos de trabajo y las credenciales son activos valiosos, esto es inaceptable.
+
+El flag `-v` resuelve este problema al crear una persistencia de datos. Existen dos mecanismos principales:
+
+. *Bind Mount (Montaje de Enlace):* Utilizado en nuestro comando (`-v /ruta/en/host:/ruta/en/contenedor`). Este método mapea un directorio o archivo específico del sistema de archivos del host directamente dentro del contenedor. Es transparente, fácil de inspeccionar y modificar desde el host, lo que lo hace ideal para entornos de desarrollo y didácticos.
+. *Named Volume (Volumen Nombrado):* Se invoca con `-v nombre_volumen:/ruta/en/contenedor`. Docker gestiona el almacenamiento del volumen en una ubicación específica dentro de su área de disco. Estos volúmenes son más portables y están desacoplados de la estructura de archivos del host, siendo la opción preferida para entornos de producción.
+
+Para esta práctica, el uso de un bind mount es pedagógicamente superior, ya que permite a los estudiantes navegar al directorio `~/.n8n` en su propia máquina y ver directamente los archivos de base de datos (SQLite) y configuración que n8n crea, conectando el concepto abstracto de "persistencia" con archivos físicos tangibles.
+
+=== 3.5. Primer Acceso y Configuración
+
+Una vez ejecutado el comando `docker run`, el terminal mostrará los logs de inicio de n8n. Cuando el servidor esté listo, se podrá acceder a la interfaz web.
+
+. Abra un navegador web y navegue a `http://localhost:5678`. Si está ejecutando Docker en un servidor remoto, reemplace `localhost` con la dirección IP de dicho servidor.
+. La primera vez que se acceda, n8n presentará un asistente de configuración para crear la cuenta de propietario (owner account). Siga los pasos para establecer un nombre de usuario y una contraseña.
+. Una vez completado, será redirigido al panel principal de n8n, listo para comenzar a construir flujos de trabajo.
+
+== Sección 4: Desarrollo del Primer Flujo de Trabajo: De "Hola Mundo" al Consumo de una API
+
+Esta sección guiará al estudiante a través de la creación de un flujo de trabajo completo, comenzando con los elementos más básicos y terminando con una integración funcional con una API externa.
+
+=== 4.1. Ejercicio Guiado 1: Creación de un Flujo "Hola Mundo"
+
+Este primer ejercicio tiene como objetivo familiarizar al estudiante con la interfaz de n8n y el flujo de datos más simple posible.
+
+* *Familiarización con el Canvas:* La interfaz principal de n8n se denomina "Canvas" o lienzo. Es el espacio donde se arrastran y conectan los nodos. A la derecha, se encuentra el panel de nodos (para buscar y añadir nuevos nodos) y el panel de configuración (que muestra los parámetros del nodo seleccionado).
+
+* *Paso 1: Añadir el `Manual Trigger`:*
+** Haga clic en el botón `+` en el centro del canvas para añadir el primer paso.
+** En el panel de nodos que aparece, busque y seleccione el nodo `Manual Trigger` (también puede aparecer como `Start`).
+** Este nodo es el punto de partida ideal para el desarrollo y la depuración, ya que permite ejecutar el flujo de trabajo manualmente en cualquier momento, otorgando control total sobre cuándo se inicia.
+
+* *Paso 2: Configurar el `Edit Fields (Set)`:*
+** Haga clic en el `+` que aparece a la derecha del nodo `Manual Trigger` para añadir el siguiente nodo.
+** Busque y seleccione el nodo `Edit Fields (Set)`. Este es un nodo de propósito general extremadamente útil para crear, modificar o eliminar campos en los datos que fluyen a través del workflow.
+** En el panel de configuración del nodo `Edit Fields (Set)`, haga clic en `Add Value`.
+** En el campo `Name`, escriba `mensaje`.
+** En el campo `Value`, escriba el texto `Hola, mundo desde n8n`. Asegúrese de que el tipo de dato seleccionado sea `String`.
+
+* *Paso 3: Ejecución y Análisis:*
+** Con el nodo `Edit Fields (Set)` seleccionado, haga clic en el botón `Test step` (icono de play) en la esquina superior derecha del panel de configuración.
+** n8n ejecutará el flujo hasta este nodo. El resultado aparecerá en la parte derecha del panel. Observe las pestañas `Table` y `JSON`.
+** En la vista `Table`, verá una tabla con una columna "mensaje" y una fila con el valor "Hola, mundo desde n8n".
+** Cambie a la vista `JSON` para ver la estructura de datos subyacente. Verá el array de objetos, con un único ítem que contiene el objeto `json` con la propiedad `mensaje`, confirmando la estructura de datos canónica de n8n.
+
+=== 4.2. Ejercicio Guiado 2: Interacción con una API REST Pública
+
+Este ejercicio introduce el nodo `HTTP Request` para consumir datos de un servicio externo. Se utilizará *JokeAPI*, una API pública que no requiere autenticación y devuelve una estructura JSON simple y predecible, ideal para fines didácticos.
+
+* *Endpoint de la API:* Se utilizará el siguiente endpoint, que solicita un chiste de una sola parte de la categoría de programación: `https://v2.jokeapi.dev/joke/Programming?type=single`.
+
+* *Paso 1: Añadir y Configurar el `HTTP Request` Node:*
+** Añada un nuevo nodo después del `Edit Fields (Set)` (puede eliminar el nodo `Edit Fields (Set)` anterior o simplemente añadir el nuevo nodo después del `Manual Trigger`).
+** Busque y seleccione el nodo `HTTP Request`. Este es uno de los nodos más potentes de n8n, ya que permite comunicarse con prácticamente cualquier servicio que exponga una API REST.
+** Configure el nodo de la siguiente manera:
+*** *Authentication:* `None`
+*** *Request Method:* `GET`
+*** *URL:* `https://v2.jokeapi.dev/joke/Programming?type=single`
+*** En la pestaña *Options*, asegúrese de que `Response Format` esté configurado como `JSON`.
+
+* *Paso 2: Ejecución y Disección de la Respuesta:*
+** Ejecute el nodo `HTTP Request` haciendo clic en `Test step`.
+** Analice la respuesta en el panel de resultados. En la vista `JSON`, observará un objeto con varios campos, como `error`, `category`, `type`, `joke`, `flags`, e `id`. Este paso es crucial para entender la estructura de los datos que se recibirán antes de intentar procesarlos.
+
+=== 4.3. Ejercicio Guiado 3: Transformación y Limpieza de Datos
+
+El objetivo final es consumir la respuesta "cruda" de la API y transformarla en un objeto de salida limpio, con un formato específico, una tarea fundamental en cualquier proceso de integración de servicios.
+
+* *Paso 1: Añadir otro `Edit Fields (Set)` Node:*
+** Conecte un nuevo nodo `Edit Fields (Set)` a la salida del nodo `HTTP Request`.
+
+* *Paso 2: Introducción a las Expresiones:*
+** n8n utiliza expresiones para acceder dinámicamente a los datos de nodos anteriores. Las expresiones se escriben dentro de llaves dobles `{{... }}`. Dentro de una expresión, `$json` se refiere al objeto `json` del ítem actual que está siendo procesado. Por lo tanto, para acceder al campo `joke` de la respuesta de la API, se usaría la expresión `{{ $json.joke }}`.
+
+* *Paso 3: Mapeo de Campos:*
+** Configure el nuevo nodo `Edit Fields (Set)` de la siguiente manera:
+*** Active la opción *Keep Only Set Fields*. Esto es muy importante, ya que le indica al nodo que descarte todos los campos de entrada y solo conserve los que se definan a continuación. Es la forma más sencilla de limpiar los datos.
+*** Haga clic en *Add Value* para crear el primer campo de salida:
+**** *Name:* `broma`
+**** *Value:* Haga clic en el icono de engranaje y seleccione `Add Expression`. Escriba `{{ $json.joke }}`.
+*** Añada un segundo campo:
+**** *Name:* `categoria`
+**** *Value (Expression):* `{{ $json.category }}`
+*** Añada un tercer campo:
+**** *Name:* `identificador`
+**** *Value (Expression):* `{{ $json.id }}`
+
+* *Paso 4: Ejecución Final y Verificación:*
+** Ejecute el flujo de trabajo completo desde el `Manual Trigger` haciendo clic en `Execute Workflow` en la parte inferior del canvas.
+** Seleccione el último nodo `Edit Fields (Set)` y observe su salida. Verá una tabla limpia con solo las columnas `broma`, `categoria` e `identificador`.
+** Compare esta salida con la del nodo `HTTP Request`. Se ha logrado consumir una API, extraer los datos de interés, renombrar los campos y descartar la información no deseada, completando un ciclo de integración de extremo a extremo.
+
+== Sección 5: Conclusiones y Avance de la Próxima Práctica
+
+En esta práctica, se han sentado las bases fundamentales para el uso de n8n como herramienta de integración. Se ha desplegado un entorno de trabajo robusto y reproducible con Docker, se han asimilado los conceptos teóricos clave que gobiernan la plataforma y se ha construido con éxito un primer flujo de trabajo funcional. Este flujo ha demostrado el ciclo completo de ejecución manual, consumo de una API REST externa y transformación de datos, cumpliendo así todos los objetivos de aprendizaje propuestos. La capacidad de crear, en cuestión de minutos y sin código de servidor, un microservicio que interactúa con un sistema externo y reestructura su respuesta, ilustra el poder y la agilidad que estas herramientas aportan a la integración de tecnologías.
+
+En la próxima práctica, se incrementará la complejidad y se explorarán capacidades más avanzadas de n8n. Se introducirán los siguientes conceptos:
+
+* *Automatización de la Ejecución:* Se reemplazará el `Manual Trigger` por el `Schedule Trigger`, permitiendo que los flujos de trabajo se ejecuten de forma automática y periódica (por ejemplo, cada día a una hora específica).
+* *Lógica Condicional:* Se introducirá el nodo `IF`, que permite bifurcar el flujo de trabajo y tomar decisiones basadas en los valores de los datos, añadiendo lógica de negocio a las automatizaciones.
+* *Manejo de Colecciones de Datos:* Se configurará el nodo `HTTP Request` para obtener un array de objetos (múltiples chistes en lugar de uno). Posteriormente, se utilizará el nodo `Split Out` para descomponer esta colección en ítems individuales, permitiendo su procesamiento uno por uno, un patrón esencial para manejar respuestas de API que devuelven listas de resultados.
