@@ -28,7 +28,6 @@ Resumen de la Práctica 1
 * Fundamentos Teóricos de la Automatización Basada en Nodos.
 * Preparación del Entorno de Trabajo: Despliegue de n8n con Docker.
 * Desarrollo del Primer Flujo de Trabajo.
-* Conclusiones y Avance de la Próxima Práctica.
 
 // Modo numerado
 :numbered:
