@@ -9,8 +9,8 @@
 ////
 Nombre - Titulo
 ////
-# Guión de Práctica 1: Introducción a n8n.
-Tutorial básico de N8N
+# Práctica 1: Introducción a n8n.
+Tutorial básico de n8n
 Manel Mena <manel.mena@ual.es>
 
 
@@ -21,7 +21,7 @@ Manel Mena <manel.mena@ual.es>
 [abstract]
 == Resumen
 
-Resumen del tutorial de n8n
+Resumen de la Práctica 1
 
 .Objetivos
 
@@ -34,7 +34,7 @@ Resumen del tutorial de n8n
 :numbered:
 
 
-== Sección 1: Objetivos de la Práctica
+== Objetivos de la Práctica
 
 Esta práctica inaugural sirve como introducción a la automatización de flujos de trabajo en el contexto de la asignatura "Integración de tecnologías y servicios informáticos". Se presenta n8n como una herramienta paradigmática para la orquestación de servicios heterogéneos, un desafío central en la ingeniería de software moderna. A través de un enfoque práctico, se establecerán las bases para comprender y aplicar los principios de la integración de sistemas mediante una plataforma de bajo código (low-code) extensible y autoalojable.
 
@@ -46,9 +46,9 @@ Al finalizar esta sesión, el estudiante habrá desarrollado las siguientes comp
 * *Desarrollo de Flujos de Trabajo:* Construir, ejecutar y depurar un flujo de trabajo básico que integre nodos de control manual, manipulación de datos y comunicación con una API REST externa.
 * *Manipulación de Datos:* Aplicar expresiones de n8n para extraer y transformar datos dinámicamente a partir de la respuesta de una API, demostrando una comprensión práctica del mapeo de datos.
 
-== Sección 2: Fundamentos Teóricos de la Automatización Basada en Nodos
+== Fundamentos Teóricos de la Automatización Basada en Nodos
 
-=== 2.1. ¿Qué es n8n?
+=== ¿Qué es n8n?
 
 n8n (pronunciado "n-eight-n") es una plataforma de automatización de flujos de trabajo que permite conectar diferentes aplicaciones y servicios para ejecutar tareas de forma coordinada. Más allá de ser una simple herramienta, representa una filosofía de integración que prioriza el control del desarrollador y la soberanía de los datos. Su licencia "fair-code" permite el autoalojamiento (self-hosting) y la extensibilidad, aspectos cruciales para el control de la privacidad y la personalización en entornos corporativos y de investigación.
 
@@ -56,7 +56,7 @@ A diferencia de otras plataformas de "Integración como Servicio" (iPaaS) que op
 
 La plataforma está diseñada con un enfoque "developer-first". Si bien su interfaz visual basada en nodos permite construir automatizaciones complejas sin necesidad de programación extensiva, no limita al usuario a las funcionalidades predefinidas. n8n permite escribir código JavaScript o Python directamente en los flujos de trabajo, importar librerías externas (npm) y, para los casos más avanzados, desarrollar nodos personalizados que extiendan la funcionalidad de la plataforma a cualquier API o servicio. Esta capacidad de "código cuando lo necesites" posiciona a n8n no como un sustituto de la programación, sino como una herramienta de alto nivel que potencia la productividad del desarrollador, permitiéndole abstraer la lógica de orquestación y centrarse en la lógica de negocio específica. El lienzo visual es, en esencia, una capa de abstracción sobre una base de código robusta y extensible.
 
-=== 2.2. Arquitectura y Conceptos Clave
+=== Arquitectura y Conceptos Clave
 
 Para operar eficazmente con n8n, es imprescindible dominar su terminología y arquitectura conceptual.
 
@@ -70,7 +70,7 @@ Para operar eficazmente con n8n, es imprescindible dominar su terminología y ar
 
 * *Credenciales (Credentials):* n8n proporciona un sistema de gestión de credenciales centralizado y seguro para manejar la autenticación con servicios de terceros. Este sistema abstrae el almacenamiento y uso de claves de API, tokens OAuth y otras formas de autenticación, evitando que se almacenen directamente en la configuración de los nodos. Esto no solo mejora la seguridad, sino que también facilita la reutilización de credenciales en múltiples flujos de trabajo.
 
-=== 2.3. La Estructura de Datos en n8n: El Paradigma del Array de Objetos
+=== La Estructura de Datos en n8n: El Paradigma del Array de Objetos
 
 Uno de los conceptos más críticos y fundamentales en n8n es su estructura de datos interna. Independientemente de la fuente o el formato original de los datos (XML, CSV, respuesta de API), n8n los normaliza a una estructura canónica para su procesamiento interno: un *array de objetos*. La comprensión profunda de esta estructura es un prerrequisito para cualquier manipulación de datos y es una de las principales fuentes de confusión para los nuevos usuarios.
 
@@ -100,11 +100,11 @@ En este ejemplo, el flujo de datos contiene dos ítems. Si el siguiente nodo fue
 
 El dominio de esta estructura es esencial porque la mayoría de las tareas de transformación de datos implican manipular este array: añadir o eliminar ítems, modificar los objetos `json` dentro de cada ítem, o reestructurar datos de una API para que se ajusten a este formato. Nodos como `Split Out` (que convierte un array anidado dentro de un único ítem en múltiples ítems) o `Aggregate` (que agrupa múltiples ítems en uno solo) existen precisamente para facilitar la manipulación de esta estructura canónica.
 
-== Sección 3: Preparación del Entorno de Trabajo: Despliegue de n8n con Docker
+== Preparación del Entorno de Trabajo: Despliegue de n8n con Docker
 
 Para esta y las futuras prácticas, se utilizará Docker para desplegar una instancia local y controlada de n8n. Este enfoque garantiza un entorno de ejecución consistente y aislado, independiente del sistema operativo anfitrión.
 
-=== 3.1. Requisitos Previos
+=== Requisitos Previos
 
 Antes de comenzar, es necesario asegurar que el sistema cumple con los siguientes requisitos:
 
@@ -115,7 +115,7 @@ Antes de comenzar, es necesario asegurar que el sistema cumple con los siguiente
 * *Software:*
 ** *Docker:* Es necesario tener instalado Docker Engine (en sistemas Linux/servidor) o Docker Desktop (en Windows/macOS).
 
-=== 3.2. Proceso de Instalación de Docker
+=== Proceso de Instalación de Docker
 
 Para sistemas basados en Debian/Ubuntu, que es un entorno común para servidores de prácticas, se pueden seguir los siguientes pasos para instalar Docker Engine:
 
@@ -146,7 +146,7 @@ $ docker --version
 +
 Este comando debería devolver la versión de Docker instalada.
 
-=== 3.3. Ejecución del Contenedor de n8n
+=== Ejecución del Contenedor de n8n
 
 Con Docker ya instalado, se puede iniciar una instancia de n8n con un único comando. El siguiente comando ha sido diseñado para ser ideal para un entorno de desarrollo y aprendizaje :
 
@@ -198,7 +198,7 @@ Es crucial que los estudiantes de máster no solo copien y peguen este comando, 
 | Introduce el concepto de registros de imágenes como fuente de software containerizado.
 |===
 
-=== 3.4. Persistencia de Datos: La Importancia del Flag `-v`
+=== Persistencia de Datos: La Importancia del Flag `-v`
 
 Por diseño, el sistema de archivos de un contenedor de Docker es efímero. Esto significa que cualquier dato creado dentro del contenedor se perderá permanentemente cuando este se detenga y se elimine (como ocurre al usar el flag `--rm`). Para un servicio como n8n, donde los flujos de trabajo y las credenciales son activos valiosos, esto es inaceptable.
 
@@ -209,7 +209,7 @@ El flag `-v` resuelve este problema al crear una persistencia de datos. Existen 
 
 Para esta práctica, el uso de un bind mount es pedagógicamente superior, ya que permite a los estudiantes navegar al directorio `~/.n8n` en su propia máquina y ver directamente los archivos de base de datos (SQLite) y configuración que n8n crea, conectando el concepto abstracto de "persistencia" con archivos físicos tangibles.
 
-=== 3.5. Primer Acceso y Configuración
+=== Primer Acceso y Configuración
 
 Una vez ejecutado el comando `docker run`, el terminal mostrará los logs de inicio de n8n. Cuando el servidor esté listo, se podrá acceder a la interfaz web.
 
@@ -221,11 +221,11 @@ Una vez ejecutado el comando `docker run`, el terminal mostrará los logs de ini
 .Ventana Inicial de n8n
 image::1.png[Ventana Inicial de n8n]
 
-== Sección 4: Desarrollo del Primer Flujo de Trabajo: De "Hola Mundo" al Consumo de una API
+== Desarrollo del Primer Flujo de Trabajo: De "Hola Mundo" al Consumo de una API
 
 Esta sección guiará al estudiante a través de la creación de un flujo de trabajo completo, comenzando con los elementos más básicos y terminando con una integración funcional con una API externa.
 
-=== 4.1. Ejercicio Guiado 1: Creación de un Flujo "Hola Mundo"
+=== Ejercicio Guiado 1: Creación de un Flujo "Hola Mundo"
 
 Este primer ejercicio tiene como objetivo familiarizar al estudiante con la interfaz de n8n y el flujo de datos más simple posible.
 
@@ -261,7 +261,7 @@ image::4.png[Editar `Edit Fields (Set)`]
 ** En la vista `Table`, verá una tabla con una columna "mensaje" y una fila con el valor "Hola, mundo desde n8n".
 ** Cambie a la vista `JSON` para ver la estructura de datos subyacente. Verá el array de objetos, con un único ítem que contiene el objeto `json` con la propiedad `mensaje`, confirmando la estructura de datos canónica de n8n.
 
-=== 4.2. Ejercicio Guiado 2: Interacción con una API REST Pública
+=== Ejercicio Guiado 2: Interacción con una API REST Pública
 
 Este ejercicio introduce el nodo `HTTP Request` para consumir datos de un servicio externo. Se utilizará *JokeAPI*, una API pública que no requiere autenticación y devuelve una estructura JSON simple y predecible, ideal para fines didácticos.
 
@@ -288,7 +288,7 @@ image::5.png[Configurar `Http Request`]
 .Ejecutar `Http Request`
 image::6.png[Ejecutar `Http Request`]
 
-=== 4.3. Ejercicio Guiado 3: Transformación y Limpieza de Datos
+=== Ejercicio Guiado 3: Transformación y Limpieza de Datos
 
 El objetivo final es consumir la respuesta "cruda" de la API y transformarla en un objeto de salida limpio, con un formato específico, una tarea fundamental en cualquier proceso de integración de servicios.
 
@@ -324,7 +324,7 @@ image::8.png[Campos Mapeados]
 ** Seleccione el último nodo `Edit Fields (Set)` y observe su salida. Verá una tabla limpia con solo las columnas `broma`, `categoria` e `identificador`.
 ** Compare esta salida con la del nodo `HTTP Request`. Se ha logrado consumir una API, extraer los datos de interés, renombrar los campos y descartar la información no deseada, completando un ciclo de integración de extremo a extremo.
 
-== Sección 5: Conclusiones y Avance de la Próxima Práctica
+== Conclusiones y Avance de la Próxima Práctica
 
 En esta práctica, se han sentado las bases fundamentales para el uso de n8n como herramienta de integración. Se ha desplegado un entorno de trabajo robusto y reproducible con Docker, se han asimilado los conceptos teóricos clave que gobiernan la plataforma y se ha construido con éxito un primer flujo de trabajo funcional. Este flujo ha demostrado el ciclo completo de ejecución manual, consumo de una API REST externa y transformación de datos, cumpliendo así todos los objetivos de aprendizaje propuestos. La capacidad de crear, en cuestión de minutos y sin código de servidor, un microservicio que interactúa con un sistema externo y reestructura su respuesta, ilustra el poder y la agilidad que estas herramientas aportan a la integración de tecnologías.
 

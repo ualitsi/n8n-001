@@ -5,8 +5,8 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Asciidoctor 2.0.22">
-<meta name="author" content="Tutorial básico de N8N">
-<title>Guión de Práctica 1: Introducción a n8n.</title>
+<meta name="author" content="Tutorial básico de n8n">
+<title>Práctica 1: Introducción a n8n.</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
 <style>
 /*! Asciidoctor default stylesheet | MIT License | https://asciidoctor.org */
@@ -438,9 +438,9 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </head>
 <body class="book toc2 toc-right">
 <div id="header">
-<h1>Guión de Práctica 1: Introducción a n8n.</h1>
+<h1>Práctica 1: Introducción a n8n.</h1>
 <div class="details">
-<span id="author" class="author">Tutorial básico de N8N</span><br>
+<span id="author" class="author">Tutorial básico de n8n</span><br>
 <span id="revdate">Manel Mena &lt;manel.mena@ual.es&gt;</span>
 </div>
 <div id="toc" class="toc2">
@@ -450,25 +450,25 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#_sección_1_objetivos_de_la_práctica">1. Sección 1: Objetivos de la Práctica</a></li>
 <li><a href="#_sección_2_fundamentos_teóricos_de_la_automatización_basada_en_nodos">2. Sección 2: Fundamentos Teóricos de la Automatización Basada en Nodos</a>
 <ul class="sectlevel2">
-<li><a href="#_2_1_qué_es_n8n">2.1. 2.1. ¿Qué es n8n?</a></li>
-<li><a href="#_2_2_arquitectura_y_conceptos_clave">2.2. 2.2. Arquitectura y Conceptos Clave</a></li>
-<li><a href="#_2_3_la_estructura_de_datos_en_n8n_el_paradigma_del_array_de_objetos">2.3. 2.3. La Estructura de Datos en n8n: El Paradigma del Array de Objetos</a></li>
+<li><a href="#_qué_es_n8n">2.1. ¿Qué es n8n?</a></li>
+<li><a href="#_arquitectura_y_conceptos_clave">2.2. Arquitectura y Conceptos Clave</a></li>
+<li><a href="#_la_estructura_de_datos_en_n8n_el_paradigma_del_array_de_objetos">2.3. La Estructura de Datos en n8n: El Paradigma del Array de Objetos</a></li>
 </ul>
 </li>
 <li><a href="#_sección_3_preparación_del_entorno_de_trabajo_despliegue_de_n8n_con_docker">3. Sección 3: Preparación del Entorno de Trabajo: Despliegue de n8n con Docker</a>
 <ul class="sectlevel2">
-<li><a href="#_3_1_requisitos_previos">3.1. 3.1. Requisitos Previos</a></li>
-<li><a href="#_3_2_proceso_de_instalación_de_docker">3.2. 3.2. Proceso de Instalación de Docker</a></li>
-<li><a href="#_3_3_ejecución_del_contenedor_de_n8n">3.3. 3.3. Ejecución del Contenedor de n8n</a></li>
-<li><a href="#_3_4_persistencia_de_datos_la_importancia_del_flag_v">3.4. 3.4. Persistencia de Datos: La Importancia del Flag <code>-v</code></a></li>
-<li><a href="#_3_5_primer_acceso_y_configuración">3.5. 3.5. Primer Acceso y Configuración</a></li>
+<li><a href="#_requisitos_previos">3.1. Requisitos Previos</a></li>
+<li><a href="#_proceso_de_instalación_de_docker">3.2. Proceso de Instalación de Docker</a></li>
+<li><a href="#_ejecución_del_contenedor_de_n8n">3.3. Ejecución del Contenedor de n8n</a></li>
+<li><a href="#_persistencia_de_datos_la_importancia_del_flag_v">3.4. Persistencia de Datos: La Importancia del Flag <code>-v</code></a></li>
+<li><a href="#_primer_acceso_y_configuración">3.5. Primer Acceso y Configuración</a></li>
 </ul>
 </li>
 <li><a href="#_sección_4_desarrollo_del_primer_flujo_de_trabajo_de_hola_mundo_al_consumo_de_una_api">4. Sección 4: Desarrollo del Primer Flujo de Trabajo: De "Hola Mundo" al Consumo de una API</a>
 <ul class="sectlevel2">
-<li><a href="#_4_1_ejercicio_guiado_1_creación_de_un_flujo_hola_mundo">4.1. 4.1. Ejercicio Guiado 1: Creación de un Flujo "Hola Mundo"</a></li>
-<li><a href="#_4_2_ejercicio_guiado_2_interacción_con_una_api_rest_pública">4.2. 4.2. Ejercicio Guiado 2: Interacción con una API REST Pública</a></li>
-<li><a href="#_4_3_ejercicio_guiado_3_transformación_y_limpieza_de_datos">4.3. 4.3. Ejercicio Guiado 3: Transformación y Limpieza de Datos</a></li>
+<li><a href="#_ejercicio_guiado_1_creación_de_un_flujo_hola_mundo">4.1. Ejercicio Guiado 1: Creación de un Flujo "Hola Mundo"</a></li>
+<li><a href="#_ejercicio_guiado_2_interacción_con_una_api_rest_pública">4.2. Ejercicio Guiado 2: Interacción con una API REST Pública</a></li>
+<li><a href="#_ejercicio_guiado_3_transformación_y_limpieza_de_datos">4.3. Ejercicio Guiado 3: Transformación y Limpieza de Datos</a></li>
 </ul>
 </li>
 <li><a href="#_sección_5_conclusiones_y_avance_de_la_próxima_práctica">5. Sección 5: Conclusiones y Avance de la Próxima Práctica</a></li>
@@ -480,7 +480,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <h2 id="_resumen">Resumen</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Resumen del tutorial de n8n</p>
+<p>Resumen de la Práctica 1</p>
 </div>
 <div class="ulist">
 <div class="title">Objetivos</div>
@@ -535,7 +535,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <h2 id="_sección_2_fundamentos_teóricos_de_la_automatización_basada_en_nodos">2. Sección 2: Fundamentos Teóricos de la Automatización Basada en Nodos</h2>
 <div class="sectionbody">
 <div class="sect2">
-<h3 id="_2_1_qué_es_n8n">2.1. 2.1. ¿Qué es n8n?</h3>
+<h3 id="_qué_es_n8n">2.1. ¿Qué es n8n?</h3>
 <div class="paragraph">
 <p>n8n (pronunciado "n-eight-n") es una plataforma de automatización de flujos de trabajo que permite conectar diferentes aplicaciones y servicios para ejecutar tareas de forma coordinada. Más allá de ser una simple herramienta, representa una filosofía de integración que prioriza el control del desarrollador y la soberanía de los datos. Su licencia "fair-code" permite el autoalojamiento (self-hosting) y la extensibilidad, aspectos cruciales para el control de la privacidad y la personalización en entornos corporativos y de investigación.</p>
 </div>
@@ -547,7 +547,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect2">
-<h3 id="_2_2_arquitectura_y_conceptos_clave">2.2. 2.2. Arquitectura y Conceptos Clave</h3>
+<h3 id="_arquitectura_y_conceptos_clave">2.2. Arquitectura y Conceptos Clave</h3>
 <div class="paragraph">
 <p>Para operar eficazmente con n8n, es imprescindible dominar su terminología y arquitectura conceptual.</p>
 </div>
@@ -572,7 +572,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect2">
-<h3 id="_2_3_la_estructura_de_datos_en_n8n_el_paradigma_del_array_de_objetos">2.3. 2.3. La Estructura de Datos en n8n: El Paradigma del Array de Objetos</h3>
+<h3 id="_la_estructura_de_datos_en_n8n_el_paradigma_del_array_de_objetos">2.3. La Estructura de Datos en n8n: El Paradigma del Array de Objetos</h3>
 <div class="paragraph">
 <p>Uno de los conceptos más críticos y fundamentales en n8n es su estructura de datos interna. Independientemente de la fuente o el formato original de los datos (XML, CSV, respuesta de API), n8n los normaliza a una estructura canónica para su procesamiento interno: un <strong>array de objetos</strong>. La comprensión profunda de esta estructura es un prerrequisito para cualquier manipulación de datos y es una de las principales fuentes de confusión para los nuevos usuarios.</p>
 </div>
@@ -616,7 +616,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <p>Para esta y las futuras prácticas, se utilizará Docker para desplegar una instancia local y controlada de n8n. Este enfoque garantiza un entorno de ejecución consistente y aislado, independiente del sistema operativo anfitrión.</p>
 </div>
 <div class="sect2">
-<h3 id="_3_1_requisitos_previos">3.1. 3.1. Requisitos Previos</h3>
+<h3 id="_requisitos_previos">3.1. Requisitos Previos</h3>
 <div class="paragraph">
 <p>Antes de comenzar, es necesario asegurar que el sistema cumple con los siguientes requisitos:</p>
 </div>
@@ -652,7 +652,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect2">
-<h3 id="_3_2_proceso_de_instalación_de_docker">3.2. 3.2. Proceso de Instalación de Docker</h3>
+<h3 id="_proceso_de_instalación_de_docker">3.2. Proceso de Instalación de Docker</h3>
 <div class="paragraph">
 <p>Para sistemas basados en Debian/Ubuntu, que es un entorno común para servidores de prácticas, se pueden seguir los siguientes pasos para instalar Docker Engine:</p>
 </div>
@@ -697,7 +697,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect2">
-<h3 id="_3_3_ejecución_del_contenedor_de_n8n">3.3. 3.3. Ejecución del Contenedor de n8n</h3>
+<h3 id="_ejecución_del_contenedor_de_n8n">3.3. Ejecución del Contenedor de n8n</h3>
 <div class="paragraph">
 <p>Con Docker ya instalado, se puede iniciar una instancia de n8n con un único comando. El siguiente comando ha sido diseñado para ser ideal para un entorno de desarrollo y aprendizaje :</p>
 </div>
@@ -771,7 +771,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </table>
 </div>
 <div class="sect2">
-<h3 id="_3_4_persistencia_de_datos_la_importancia_del_flag_v">3.4. 3.4. Persistencia de Datos: La Importancia del Flag <code>-v</code></h3>
+<h3 id="_persistencia_de_datos_la_importancia_del_flag_v">3.4. Persistencia de Datos: La Importancia del Flag <code>-v</code></h3>
 <div class="paragraph">
 <p>Por diseño, el sistema de archivos de un contenedor de Docker es efímero. Esto significa que cualquier dato creado dentro del contenedor se perderá permanentemente cuando este se detenga y se elimine (como ocurre al usar el flag <code>--rm</code>). Para un servicio como n8n, donde los flujos de trabajo y las credenciales son activos valiosos, esto es inaceptable.</p>
 </div>
@@ -793,7 +793,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect2">
-<h3 id="_3_5_primer_acceso_y_configuración">3.5. 3.5. Primer Acceso y Configuración</h3>
+<h3 id="_primer_acceso_y_configuración">3.5. Primer Acceso y Configuración</h3>
 <div class="paragraph">
 <p>Una vez ejecutado el comando <code>docker run</code>, el terminal mostrará los logs de inicio de n8n. Cuando el servidor esté listo, se podrá acceder a la interfaz web.</p>
 </div>
@@ -826,7 +826,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <p>Esta sección guiará al estudiante a través de la creación de un flujo de trabajo completo, comenzando con los elementos más básicos y terminando con una integración funcional con una API externa.</p>
 </div>
 <div class="sect2">
-<h3 id="_4_1_ejercicio_guiado_1_creación_de_un_flujo_hola_mundo">4.1. 4.1. Ejercicio Guiado 1: Creación de un Flujo "Hola Mundo"</h3>
+<h3 id="_ejercicio_guiado_1_creación_de_un_flujo_hola_mundo">4.1. Ejercicio Guiado 1: Creación de un Flujo "Hola Mundo"</h3>
 <div class="paragraph">
 <p>Este primer ejercicio tiene como objetivo familiarizar al estudiante con la interfaz de n8n y el flujo de datos más simple posible.</p>
 </div>
@@ -922,7 +922,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect2">
-<h3 id="_4_2_ejercicio_guiado_2_interacción_con_una_api_rest_pública">4.2. 4.2. Ejercicio Guiado 2: Interacción con una API REST Pública</h3>
+<h3 id="_ejercicio_guiado_2_interacción_con_una_api_rest_pública">4.2. Ejercicio Guiado 2: Interacción con una API REST Pública</h3>
 <div class="paragraph">
 <p>Este ejercicio introduce el nodo <code>HTTP Request</code> para consumir datos de un servicio externo. Se utilizará <strong>JokeAPI</strong>, una API pública que no requiere autenticación y devuelve una estructura JSON simple y predecible, ideal para fines didácticos.</p>
 </div>
@@ -996,7 +996,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect2">
-<h3 id="_4_3_ejercicio_guiado_3_transformación_y_limpieza_de_datos">4.3. 4.3. Ejercicio Guiado 3: Transformación y Limpieza de Datos</h3>
+<h3 id="_ejercicio_guiado_3_transformación_y_limpieza_de_datos">4.3. Ejercicio Guiado 3: Transformación y Limpieza de Datos</h3>
 <div class="paragraph">
 <p>El objetivo final es consumir la respuesta "cruda" de la API y transformarla en un objeto de salida limpio, con un formato específico, una tarea fundamental en cualquier proceso de integración de servicios.</p>
 </div>
@@ -1139,7 +1139,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2025-09-30 13:28:49 +0200
+Last updated 2025-10-01 09:40:17 +0200
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>
