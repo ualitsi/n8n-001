@@ -147,7 +147,7 @@ Este comando debería devolver la versión de Docker instalada.
 
 === Ejecución del Contenedor de n8n
 
-Con Docker ya instalado, se puede iniciar una instancia de n8n con un único comando. El siguiente comando ha sido diseñado para ser ideal para un entorno de desarrollo y aprendizaje :
+Una vez instalado Docker, puede iniciar n8n con un único comando o mediante un archivo `docker-compose.yml`. El siguiente comando ha sido diseñado para ser ideal para un entorno de desarrollo y aprendizaje :
 
 [source,console]
 ----
@@ -196,6 +196,79 @@ Es crucial que los estudiantes de máster no solo copien y peguen este comando, 
 | El nombre oficial de la imagen de n8n en Docker Hub, el registro público de imágenes de Docker.
 | Introduce el concepto de registros de imágenes como fuente de software containerizado.
 |===
+
+Para una configuración más cómoda y permanente, puedes usar un archivo `docker-compose.yml`. Simplemente crea un archivo con ese nombre (`docker-compose.yml`) en tu carpeta y pega el siguiente contenido:
+
+[source,yaml]
+----
+services:
+  n8n:
+    container_name: n8n
+    image: docker.n8n.io/n8nio/n8n:latest
+    restart: always
+    ports:
+      - "5678:5678"
+    volumes:
+      - ./local-files:/files
+      - ./database.sqlite:/home/node/.n8n/database.sqlite
+      - n8n_data:/home/node/.n8n
+
+volumes:
+  n8n_data:
+----
+Explicación del archivo:
+
+[options="header"]
+|===
+| Línea / Clave | Explicación
+
+| `services:`
+| Define el inicio de la sección donde se configuran todos los contenedores (servicios).
+
+| `n8n:`
+| Es el nombre que le damos a _este servicio_ en particular dentro de Docker Compose.
+
+| `container_name: n8n`
+| Asigna un nombre específico al contenedor (el que verás si ejecutas `docker ps`).
+
+| `image: ...:latest`
+| Especifica la imagen de Docker que se debe descargar y usar. `...:latest` usa la última versión.
+
+| `restart: always`
+| Política de reinicio. `always` le dice a Docker que reinicie el contenedor si se detiene (por un error o al reiniciar el servidor).
+
+| `ports:`
+| Define la configuración de puertos entre tu máquina (anfitrión) y el contenedor.
+
+| `- "5678:5678"`
+| Mapea el puerto *5678 de tu máquina* (izquierda) al puerto *5678 del contenedor* (derecha). Te permite acceder a n8n en `http://localhost:5678`.
+
+| `volumes:`
+| Define el almacenamiento persistente para que los datos no se borren al reiniciar el contenedor.
+
+| `- ./local-files:/files`
+| *Bind Mount:* Mapea la carpeta `local-files` (en tu máquina) a la carpeta `/files` (dentro del contenedor).
+
+| `- ./database.sqlite:...`
+| *Bind Mount:* Mapea el archivo `database.sqlite` (en tu máquina) directamente al archivo de base de datos dentro del contenedor. Aquí se guardan tus _workflows_.
+
+| `- n8n_data:/home/...`
+| *Named Volume:* Mapea un volumen gestionado por Docker llamado `n8n_data` al directorio principal de n8n, donde guarda _otras_ configuraciones.
+
+| `volumes:` (Nivel raíz)
+| Sección donde se *declaran* los "Named Volumes" (volúmenes con nombre) usados arriba.
+
+| `n8n_data:`
+| Crea (o usa si ya existe) el volumen gestionado por Docker llamado `n8n_data`.
+|===
+
+
+Una vez guardado el archivo, solo necesitas ejecutar este comando en la misma carpeta para iniciarlo:
+
+[source,bash]
+----
+docker-compose up -d
+----
 
 === Persistencia de Datos: La Importancia del Flag `-v`
 
@@ -331,4 +404,5 @@ En la próxima práctica, se incrementará la complejidad y se explorarán capac
 
 * *Automatización de la Ejecución:* Se reemplazará el `Manual Trigger` por el `Schedule Trigger`, permitiendo que los flujos de trabajo se ejecuten de forma automática y periódica (por ejemplo, cada día a una hora específica).
 * *Lógica Condicional:* Se introducirá el nodo `IF`, que permite bifurcar el flujo de trabajo y tomar decisiones basadas en los valores de los datos, añadiendo lógica de negocio a las automatizaciones.
+
 * *Manejo de Colecciones de Datos:* Se configurará el nodo `HTTP Request` para obtener un array de objetos (múltiples chistes en lugar de uno). Posteriormente, se utilizará el nodo `Split Out` para descomponer esta colección en ítems individuales, permitiendo su procesamiento uno por uno, un patrón esencial para manejar respuestas de API que devuelven listas de resultados.
